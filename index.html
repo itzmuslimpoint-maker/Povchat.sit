@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Companion - Chat with AI Personalities</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">✦</span>
+                    <span class="logo-text">AI Companion</span>
+                </div>
+                <button class="new-chat-btn" onclick="startNewChat()">
+                    <i class="fas fa-plus"></i> New Chat
+                </button>
+            </div>
+
+            <div class="personality-section">
+                <h3 class="section-title">Choose Personality</h3>
+                <div class="personality-list" id="personalityList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="chat-history-section">
+                <h3 class="section-title">Recent Chats</h3>
+                <div class="chat-history-list" id="chatHistory">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="clear-btn" onclick="clearAllChats()">
+                    <i class="fas fa-trash-alt"></i> Clear All Chats
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="current-personality">
+                    <div class="personality-avatar" id="currentAvatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Yuki" alt="AI Avatar">
+                    </div>
+                    <div class="personality-info">
+                        <h2 id="currentName">Yuki - AI Girlfriend</h2>
+                        <span class="status online" id="currentStatus">Online • Ready to chat</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn" onclick="toggleTheme()" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Container -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-content">
+                        <div class="welcome-avatar">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Yuki" alt="Welcome">
+                        </div>
+                        <h1>Hey there! 👋</h1>
+                        <p>I'm <span id="welcomeName">Yuki</span>, your AI companion.<br>Choose a personality and start chatting!</p>
+                        <div class="quick-prompts">
+                            <button class="prompt-btn" onclick="sendQuickPrompt('Tell me about yourself')">Tell me about yourself</button>
+                            <button class="prompt-btn" onclick="sendQuickPrompt('What can we talk about?')">What can we talk about?</button>
+                            <button class="prompt-btn" onclick="sendQuickPrompt('Tell me a fun fact')">Tell me a fun fact</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                <div class="typing-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="typing-text">AI is typing...</span>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-container">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Type your message..." 
+                        rows="1"
+                        onkeydown="handleKeyPress(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <p class="input-footer">AI Companion v1.0 • Powered by OpenRouter</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
